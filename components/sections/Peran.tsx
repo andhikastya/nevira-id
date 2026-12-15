@@ -10,7 +10,7 @@ export function Peran() {
     <Section station="peran" aria-labelledby="peran-title" className="flex min-h-[120svh] flex-col justify-center py-24">
       <Container>
         <Panel className="max-w-[560px] p-6 md:p-8">
-          <SectionHeading id="peran-title" eyebrow={PERAN.eyebrow} title={PERAN.title} body={PERAN.body} />
+          <SectionHeading id="peran-title" title={PERAN.title} body={PERAN.body} />
           <ul className="mt-6 space-y-2">
             {PERAN.roles.map((r) => (
               <li key={r.name}>

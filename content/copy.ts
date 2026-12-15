@@ -1,5 +1,8 @@
 // All landing-page copy lives here.
 
+/** Nevira hotline (WhatsApp), international format without "+". */
+export const WHATSAPP_NUMBER = "6285123332445";
+
 export const LINKS = {
   signup: "https://backoffice.nevira.id/daftar-baru",
   login: "https://backoffice.nevira.id/login",
@@ -9,7 +12,7 @@ export const LINKS = {
   instagram: "https://www.instagram.com/nevira.id/",
   tiktok: "https://www.tiktok.com/@nevira.id6",
   // Hotline 0851-2333-2445.
-  whatsapp: "https://wa.me/6285123332445?text=Halo%20Nevira%2C%20saya%20ingin%20tahu%20lebih%20lanjut",
+  whatsapp: `https://wa.me/${WHATSAPP_NUMBER}?text=Halo%20Nevira%2C%20saya%20ingin%20tahu%20lebih%20lanjut`,
 } as const;
 
 /** Top navigation. The item with `menu: "fitur"` opens the feature dropdown (content/features.ts). */
@@ -23,7 +26,6 @@ export const NAV: readonly { label: string; href: string; menu?: "fitur" }[] = [
 ];
 
 export const HERO = {
-  eyebrow: "Aplikasi Khusus Bisnis Laundry",
   // Desktop line breaks; joined with spaces on mobile.
   titleLines: ["Semua Proses Laundry", "Terhubung dalam", "Satu Aplikasi"],
   body: "Kasir, ruang cuci, kurir, owner, dan laporan keuangan dalam satu sistem. Tidak ada lagi nota hilang, order nyasar, atau laba yang cuma ditebak.",
@@ -32,7 +34,6 @@ export const HERO = {
 } as const;
 
 export const NEEDS = {
-  eyebrow: "Untuk setiap tahap bisnis",
   title: "Apa Pun Kebutuhan Bisnis Laundry Anda,",
   highlight: "Nevira Siap Support.",
   body: "Pilih yang paling sesuai dengan kondisi laundry Anda sekarang.",
@@ -49,7 +50,7 @@ export const NEEDS = {
 export type NeedTone = (typeof NEEDS.items)[number]["tone"];
 
 export const PROBLEM = {
-  eyebrow: "Kenyataannya",
+  lead: "Kenyataannya",
   title: "Bisnis Laundry Tumbuh, tapi Catatannya Masih di Kertas.",
   items: [
     {
@@ -71,7 +72,6 @@ export const PROBLEM = {
 } as const;
 
 export const TURN = {
-  eyebrow: "Titik balik",
   title: "Cukup Satu Sistem, Laundry Anda Makin Naik Kelas!",
   body: "Mulai dari transaksi masuk sampai laporan keuangan, semua ada di Nevira.",
 } as const;
@@ -89,7 +89,6 @@ export type JourneyStep = {
 };
 
 export const JOURNEY = {
-  eyebrow: "Cara kerja",
   title: "Ikuti Perjalanan ketika Transaksi Masuk",
   body: "Cukup 5 langkah, semua tercatat dengan rapi.",
   steps: [
@@ -156,14 +155,13 @@ export const JOURNEY = {
 } as const;
 
 export const CONNECTED = {
-  eyebrow: "Semua terhubung",
-  title: "Satu Data untuk Semua Peran.",
+  title: "Satu Aplikasi untuk Semua Peran.",
   body: "Order, produksi, pengantaran, dan uang selalu sinkron di HP, tablet, dan back office.",
   modules: [
-    { icon: "ri-dashboard-line", name: "Website Admin", body: "Laporan, akuntansi, master data, dan promo." },
-    { icon: "ri-store-2-line", name: "POS Kasir", body: "Transaksi, deposit pelanggan, dan laporan harian." },
-    { icon: "ri-t-shirt-air-line", name: "POS Produksi", body: "Antrean per tahap dan status order." },
-    { icon: "ri-e-bike-2-line", name: "POS Kurir", body: "Jadwal jemput-antar dan foto bukti serah terima." },
+    { icon: "ri-dashboard-line", name: "Back Office", body: "Laporan, akuntansi, master data, dan promo." },
+    { icon: "ri-store-2-line", name: "Sistem Kasir", body: "Transaksi, deposit pelanggan, dan laporan harian." },
+    { icon: "ri-t-shirt-air-line", name: "Sistem Produksi", body: "Antrean per tahap dan status order." },
+    { icon: "ri-e-bike-2-line", name: "Sistem Kurir", body: "Jadwal jemput-antar dan foto bukti serah terima." },
   ],
   moreTitle: "Lebih dari Sekadar Kasir",
   more: [
@@ -179,9 +177,8 @@ export const CONNECTED = {
   ],
 } as const;
 
-/** Home: "Untuk setiap peran" — the roles beyond the cashier (station: peran). */
+/** Home: the roles beyond the cashier (station: peran). */
 export const PERAN = {
-  eyebrow: "Untuk setiap peran",
   title: "Tidak Berhenti Hanya di Kasir",
   body: "Nevira dapat digunakan untuk produksi, kurir, dan owner cukup dalam 1 aplikasi.",
   roles: [
@@ -193,7 +190,6 @@ export const PERAN = {
 
 /** Home: why owners switch to Nevira, seven advantages (station: usp). */
 export const USP = {
-  eyebrow: "Kenapa Nevira",
   title: "Ini Alasan Kenapa Banyak Owner Laundry Pindah ke",
   highlight: "Nevira.",
   body: "7 keunggulan Nevira yang menjawab kendala di atas.",
@@ -212,8 +208,7 @@ export const USP = {
 
 export const PRICING = {
   eyebrow: "Harga",
-  title: "Bayar Sesuai Pemakaian dengan Saldo Koin.",
-  body: "Isi saldo lewat transfer bank atau e-wallet. Koin hanya terpotong saat fitur dipakai, jadi biaya ikut naik-turun bersama bisnis Anda.",
+  title: "Bayar Sesuai Pemakaian Saldo Koin.",
   rates: [
     { icon: "ri-receipt-line", label: "Pencatatan transaksi", price: 100, unit: "per transaksi" },
     { icon: "ri-printer-line", label: "Cetak nota", price: 50, unit: "per nota" },
@@ -228,16 +223,16 @@ export const PRICING = {
     exportLabel: "Ekspor laporan Excel per bulan",
     resultLabel: "Estimasi Saldo Koin per bulan",
     perTxLabel: "per transaksi",
-    note: "Estimasi berdasarkan tarif di bawah. Pemakaian sebenarnya bisa berbeda.",
+    note: "Estimasi berdasarkan tarif di atas. Pemakaian sebenarnya bisa berbeda.",
   },
 } as const;
 
 export const PROOF = {
   title: "Nevira Telah Digunakan oleh Bisnis Laundry yang Tersebar di Indonesia",
   stats: [
-    { value: "150+", label: "laundry aktif" },
-    { value: "25 ribu", label: "nota tercatat per bulan" },
-    { value: "44", label: "kota di Indonesia" },
+    { value: "150+", label: "Laundry Aktif" },
+    { value: "25K++", label: "Nota Tercatat per Bulan" },
+    { value: "44", label: "Kota di Indonesia" },
   ],
   testimonials: [
     {
@@ -275,7 +270,6 @@ export const PROOF = {
 
 /** Home: client logo marquee, below the testimonials (logos in public/clients). */
 export const CLIENTS = {
-  eyebrow: "Klien kami",
   title: "Dipercaya Bisnis Laundry dari Berbagai Kota",
   logos: [
     { src: "daffa-laundry", name: "Daffa Laundry" },
@@ -347,9 +341,9 @@ export const FAQ: { eyebrow: string; title: string; body: string; items: FaqItem
 };
 
 export const FINAL_CTA = {
-  title: "Nevira, The Next Level of POS Laundry!",
-  // Two lines; the CTA paragraph keeps the line break (whitespace-pre-line).
-  body: "Satu Langkah, Semua Jadi Mudah\nRasakan Kemudahannya!",
+  // Two lines; the heading keeps the line break (whitespace-pre-line).
+  title: "Satu Langkah, Semua Jadi Mudah\nRasakan Kemudahannya!",
+  body: "Nevira, The Next Level of POS Laundry!",
   primary: "Coba Gratis",
   secondary: "Chat via WhatsApp",
 } as const;
@@ -371,7 +365,6 @@ export const FOOTER = {
       links: [
         { label: "Bantuan", href: "/bantuan" },
         { label: "FAQ", href: "/#faq" },
-        { label: "help@nevira.id", href: LINKS.email },
         { label: "WhatsApp", href: LINKS.whatsapp },
       ],
     },

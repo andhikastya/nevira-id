@@ -46,11 +46,13 @@ export function FeaturePage({ feature: f }: { feature: Feature }) {
                 {f.name}
               </span>
             </nav>
-            <div className="mt-5">
-              <Badge tone="primary" icon={f.icon}>
-                {FEATURE_GROUPS[f.group]}
-              </Badge>
-            </div>
+            {!f.hideGroupBadge && (
+              <div className="mt-5">
+                <Badge tone="primary" icon={f.icon}>
+                  {FEATURE_GROUPS[f.group]}
+                </Badge>
+              </div>
+            )}
             <h1 id="feature-title" className="mt-5 text-[36px] leading-[1.05] tracking-[-0.025em] text-balance md:text-[48px]">
               {f.hero.title}
             </h1>
@@ -138,8 +140,13 @@ export function FeaturePage({ feature: f }: { feature: Feature }) {
       {/* Capabilities + related, over the wide town shot. */}
       <Section station="overview" aria-labelledby="caps-title" className="py-24 md:py-32">
         <Container>
-          <Panel className="max-w-[680px] p-6 md:p-8">
-            <SectionHeading id="caps-title" eyebrow={f.caps?.eyebrow ?? "Semua kemampuan"} title={f.caps?.title ?? `Yang Juga Ada di ${f.name}`} />
+          <Panel className={`${f.caps?.oneLine ? "w-fit max-w-full" : "max-w-[680px]"} p-6 md:p-8`}>
+            <SectionHeading
+              id="caps-title"
+              eyebrow={f.caps ? f.caps.eyebrow : "Semua kemampuan"}
+              title={f.caps?.title ?? `Yang Juga Ada di ${f.name}`}
+              oneLine={f.caps?.oneLine}
+            />
           </Panel>
           <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {f.capabilities.map((c) => (

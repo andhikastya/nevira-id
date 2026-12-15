@@ -31,8 +31,7 @@ export function Clients() {
   return (
     <section aria-labelledby="clients-title" className="relative bg-background py-20 md:py-24">
       <Container className="text-center">
-        <p className="mx-auto w-fit rounded-full bg-accent-subtle px-3 py-1 text-body-sm font-medium text-accent">{CLIENTS.eyebrow}</p>
-        <h2 id="clients-title" className="mx-auto mt-4 max-w-[640px] text-heading text-balance md:text-display">
+        <h2 id="clients-title" className="mx-auto max-w-[640px] text-heading text-balance md:text-display">
           {CLIENTS.title}
         </h2>
       </Container>

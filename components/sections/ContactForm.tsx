@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { WHATSAPP_NUMBER } from "@/content/copy";
 import { KONTAK } from "@/content/pages";
 import { Button } from "../ui/Button";
 
@@ -8,8 +9,8 @@ const field =
   "h-12 w-full rounded-[10px] border border-border-visible bg-background px-3.5 text-body text-text-1 placeholder:text-text-4 focus-visible:border-accent";
 
 /**
- * Demo request. There is no backend yet, so submitting opens the visitor's email app with
- * the details filled in (to help@nevira.id). Nothing is stored or sent by the site itself.
+ * Demo request. There is no backend yet, so submitting opens a WhatsApp chat with the Nevira
+ * hotline, pre-filled with the details. Nothing is stored or sent by the site itself.
  */
 export function ContactForm() {
   const [interests, setInterests] = useState<string[]>([]);
@@ -18,6 +19,8 @@ export function ContactForm() {
     e.preventDefault();
     const d = new FormData(e.currentTarget);
     const body = [
+      "Halo Nevira, saya ingin minta demo.",
+      "",
       `Nama: ${d.get("nama")}`,
       `Nama laundry: ${d.get("laundry")}`,
       `No. WhatsApp: ${d.get("wa")}`,
@@ -26,8 +29,11 @@ export function ContactForm() {
       "",
       String(d.get("pesan") ?? ""),
     ].join("\n");
-    const subject = `Permintaan demo Nevira: ${d.get("laundry")}`;
-    window.location.href = `mailto:help@nevira.id?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(body)}`;
+    // New tab keeps the form filled in; fall back to same tab if pop-ups are blocked.
+    const tab = window.open(url, "_blank");
+    if (tab) tab.opener = null;
+    else window.location.href = url;
   };
 
   const toggle = (v: string) => setInterests((xs) => (xs.includes(v) ? xs.filter((x) => x !== v) : [...xs, v]));
@@ -83,8 +89,8 @@ export function ContactForm() {
         <span className="text-label font-medium text-text-1">Pesan</span>
         <textarea name="pesan" rows={4} placeholder="Contoh: Saya punya 2 outlet dan ingin mencoba fitur kasir dan antar-jemput." className={`${field} mt-2 h-auto py-3`} />
       </label>
-      <Button type="submit" size="lg" trailingIcon="ri-arrow-right-line" className="mt-6">
-        Kirim lewat email
+      <Button type="submit" size="lg" icon="ri-whatsapp-line" className="mt-6">
+        Kirim lewat WhatsApp
       </Button>
     </form>
   );

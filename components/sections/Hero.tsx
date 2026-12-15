@@ -1,5 +1,4 @@
 import { HERO, LINKS } from "@/content/copy";
-import { Badge } from "../ui/Badge";
 import { ButtonLink } from "../ui/Button";
 import { Container, Section } from "./Section";
 
@@ -13,10 +12,7 @@ export function Hero() {
       />
       <Container className="relative py-16">
         <div className="max-w-[640px]">
-          <Badge tone="primary" icon="ri-sparkling-2-line">
-            {HERO.eyebrow}
-          </Badge>
-          <h1 id="hero-title" className="mt-5 text-[36px] leading-[1.05] tracking-[-0.025em] text-balance md:text-[44px] lg:text-[52px]">
+          <h1 id="hero-title" className="text-[36px] leading-[1.05] tracking-[-0.025em] text-balance md:text-[44px] lg:text-[52px]">
             {HERO.titleLines.map((line, i) => (
               <span key={line} className="md:block">
                 {line}

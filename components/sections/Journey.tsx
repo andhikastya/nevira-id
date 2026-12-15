@@ -30,7 +30,7 @@ export function Journey() {
       <Section station="journey-intro" aria-labelledby="journey-title" className="flex min-h-[70svh] items-end pb-16">
         <Container>
           <Panel className="max-w-[560px] p-6 md:p-8">
-            <SectionHeading id="journey-title" eyebrow={JOURNEY.eyebrow} title={JOURNEY.title} body={JOURNEY.body} />
+            <SectionHeading id="journey-title" title={JOURNEY.title} body={JOURNEY.body} />
           </Panel>
         </Container>
       </Section>

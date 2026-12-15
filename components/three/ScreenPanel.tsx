@@ -28,11 +28,11 @@ function drawMock(kind: ScreenKind) {
     g.fillStyle = "#FFFFFF";
     g.font = "600 20px 'Red Hat Text', sans-serif";
     const titles: Record<ScreenKind, string> = {
-      kasir: "POS Kasir",
-      produksi: "POS Produksi",
-      kurir: "POS Kurir",
+      kasir: "Sistem Kasir",
+      produksi: "Sistem Produksi",
+      kurir: "Sistem Kurir",
       wa: "WhatsApp",
-      admin: "Website Admin",
+      admin: "Back Office",
     };
     g.fillText(titles[kind], 20, 29);
 

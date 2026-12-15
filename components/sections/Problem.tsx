@@ -8,7 +8,8 @@ export function Problem() {
     <Section station="problem" id="masalah" aria-labelledby="problem-title" className="flex min-h-[130svh] items-center">
       <Container>
         <Panel className="max-w-[520px] p-6 md:p-8">
-          <SectionHeading id="problem-title" eyebrow={PROBLEM.eyebrow} title={PROBLEM.title} />
+          <p className="mb-2 text-body-lg text-text-2">{PROBLEM.lead}</p>
+          <SectionHeading id="problem-title" title={PROBLEM.title} />
           <ul className="mt-8 space-y-3">
             {PROBLEM.items.map((item) => (
               <li key={item.title} className="flex gap-4 rounded-[12px] border border-border bg-surface-1 p-4">

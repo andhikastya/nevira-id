@@ -14,7 +14,6 @@ export const metadata: Metadata = {
 
 const CHANNELS = [
   { icon: "ri-whatsapp-line", title: "WhatsApp", body: "Chat langsung dengan tim", href: LINKS.whatsapp },
-  { icon: "ri-mail-line", title: "Email", body: "help@nevira.id", href: LINKS.email },
   { icon: "ri-map-pin-line", title: "Kantor", body: "Malang, Indonesia" },
 ];
 

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { NEEDS, type NeedTone } from "@/content/copy";
-import { Badge } from "../ui/Badge";
 import { Container, Section } from "./Section";
 
 /** Per-card colour: icon tile gradient, icon colour, hover ring and corner glow. */
@@ -23,10 +22,7 @@ export function Needs() {
       <Container>
         <div className="rounded-[24px] border border-border bg-background/85 px-4 py-10 shadow-2 backdrop-blur-md md:px-10 md:py-14">
           <div className="mx-auto max-w-[880px] text-center">
-            <Badge tone="primary" icon="ri-compass-3-line">
-              {NEEDS.eyebrow}
-            </Badge>
-            <h2 id="needs-title" className="mt-4 text-[26px] leading-[1.15] font-bold tracking-[-0.02em] text-balance md:text-[32px] lg:text-[40px]">
+            <h2 id="needs-title" className="text-[26px] leading-[1.15] font-bold tracking-[-0.02em] text-balance md:text-[32px] lg:text-[40px]">
               <span className="text-text-1 md:block md:whitespace-nowrap">{NEEDS.title}</span> <span className="text-accent md:block">{NEEDS.highlight}</span>
             </h2>
             <p className="mt-3 text-body text-text-2 md:text-body-lg">{NEEDS.body}</p>

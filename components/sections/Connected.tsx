@@ -8,7 +8,7 @@ export function Connected() {
     <Section station="connected" aria-labelledby="connected-title" className="flex min-h-[130svh] flex-col justify-between py-24">
       <Container>
         <Panel className="mx-auto max-w-[680px] p-6 md:p-8">
-          <SectionHeading id="connected-title" eyebrow={CONNECTED.eyebrow} title={CONNECTED.title} body={CONNECTED.body} align="center" />
+          <SectionHeading id="connected-title" title={CONNECTED.title} body={CONNECTED.body} align="center" />
         </Panel>
       </Container>
       <Container className="mt-16">

@@ -29,9 +29,11 @@ export type Feature = {
   related: FeatureSlug[];
   cta?: { title: string; body: string };
   /** Heading for the capability grid; defaults to "Semua kemampuan" / "Yang juga ada di <name>". */
-  caps?: { eyebrow: string; title: string };
+  caps?: { eyebrow?: string; title: string; oneLine?: boolean };
   /** Hide the feature-name badge on each station panel. */
   hideStationBadge?: boolean;
+  /** Hide the business-group badge above the hero title. */
+  hideGroupBadge?: boolean;
 };
 
 export const FEATURE_GROUPS: Record<FeatureGroup, string> = {
@@ -258,7 +260,7 @@ export const FEATURES: Feature[] = [
     devices: ["HP", "Web"],
     screen: "/screens/admin.png",
     hero: {
-      title: "Solusi Digital untuk Operasional Laundry Self Service",
+      title: "First Laundry Self Service Tanpa Extender",
       body: "Laundry Self Service lebih hemat, tanpa extender device tambahan. Mesin bisa langsung terhubung dengan Nevira tanpa perlu dibongkar.",
       primary: "contact",
     },
@@ -288,6 +290,8 @@ export const FEATURES: Feature[] = [
       { title: "Aplikasi Owner", body: "Mesin dan dana dari HP." },
     ],
     related: ["aplikasi-owner", "back-office", "karyawan-absensi"],
+    hideGroupBadge: true,
+    caps: { title: "Yang Juga Ada di Self-Service", oneLine: true },
     cta: { title: "Punya Laundry Self-Service?", body: "Ceritakan jumlah mesin Anda, tim kami bantu siapkan." },
   },
   {
