@@ -12,7 +12,10 @@ export function Hero() {
       />
       <Container className="relative py-16">
         <div className="max-w-[640px]">
-          <h1 id="hero-title" className="text-[36px] leading-[1.05] tracking-[-0.025em] text-balance md:text-[44px] lg:text-[52px]">
+          <span className="inline-flex h-8 items-center rounded-full bg-accent-subtle px-3.5 text-[14px] font-semibold text-accent">
+            {HERO.badge}
+          </span>
+          <h1 id="hero-title" className="mt-5 text-[36px] leading-[1.05] tracking-[-0.025em] text-balance md:text-[44px] lg:text-[52px]">
             {HERO.titleLines.map((line, i) => (
               <span key={line} className="md:block">
                 {line}

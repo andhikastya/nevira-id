@@ -26,6 +26,7 @@ export const NAV: readonly { label: string; href: string; menu?: "fitur" }[] = [
 ];
 
 export const HERO = {
+  badge: "POS & Sistem Operasional Laundry",
   // Desktop line breaks; joined with spaces on mobile.
   titleLines: ["Semua Proses Laundry", "Terhubung dalam", "Satu Aplikasi"],
   body: "Kasir, ruang cuci, kurir, owner, dan laporan keuangan dalam satu sistem. Tidak ada lagi nota hilang, order nyasar, atau laba yang cuma ditebak.",
